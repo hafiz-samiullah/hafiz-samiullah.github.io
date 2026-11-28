@@ -105,5 +105,80 @@
     update();
   }
 
+  function initCursorEffects() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const canvas = document.getElementById('cursor-canvas');
+    if (reducedMotion || !finePointer || !canvas) return;
+
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    let points = [];
+    let width = 0;
+    let height = 0;
+
+    function resize() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * ratio);
+      canvas.height = Math.floor(height * ratio);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function clear() {
+      points = [];
+      context.clearRect(0, 0, width, height);
+    }
+
+    function onPointerMove(event) {
+      const now = performance.now();
+      points.push({ x: event.clientX, y: event.clientY, time: now });
+      if (points.length > 14) points.shift();
+    }
+
+    function draw(now) {
+      context.clearRect(0, 0, width, height);
+      points = points.filter(function (point) {
+        return now - point.time < 520;
+      });
+
+      for (let index = 1; index < points.length; index += 1) {
+        const previous = points[index - 1];
+        const current = points[index];
+        const age = (now - current.time) / 520;
+        const strength = Math.max(0, 1 - age) * (index / points.length);
+        const alpha = strength * 0.38;
+        const lineWidth = 1 + strength * 3.6;
+
+        context.beginPath();
+        context.moveTo(previous.x, previous.y);
+        context.lineTo(current.x, current.y);
+        context.lineWidth = lineWidth;
+        context.lineCap = 'round';
+        context.strokeStyle = 'rgba(200, 241, 90, ' + alpha + ')';
+        context.stroke();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('blur', clear);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) clear();
+    });
+    document.addEventListener('mouseout', function (event) {
+      if (!event.relatedTarget) clear();
+    });
+    document.addEventListener('pointermove', onPointerMove, { passive: true });
+    requestAnimationFrame(draw);
+  }
+
   initScrollUI();
+  initCursorEffects();
 })();
