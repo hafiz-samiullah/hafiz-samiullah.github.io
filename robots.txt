@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /computer-vision/*/highlighting/
+Disallow: /computer-vision/*/face.html
+Disallow: /computer-vision/*/feature.html
 
 Sitemap: https://hafiz-samiullah.github.io/sitemap.xml

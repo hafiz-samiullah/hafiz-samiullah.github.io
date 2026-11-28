@@ -21,4 +21,3 @@ social:
 image: "/images/urc.png"
 plugins:
   - jekyll-seo-tag
-  - jekyll-sitemap
