@@ -107,61 +107,6 @@ section[id] {
   transform: translateY(0);
 }
 
-#cursor-light {
-  position: fixed;
-  inset: 0;
-  z-index: 140;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .2s ease;
-}
-
-body.cursor-light-active #cursor-light {
-  opacity: 1;
-}
-
-#cursor-light::before,
-#cursor-light::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-#cursor-light::before {
-  background: rgba(3, 5, 4, .38);
-  mix-blend-mode: multiply;
-}
-
-#cursor-light::after {
-  inset: auto;
-  left: var(--torch-x, 50%);
-  top: var(--torch-y, 50%);
-  width: 88px;
-  height: 88px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at center,
-    rgba(126, 232, 250, .42) 0%,
-    rgba(126, 232, 250, .2) 35%,
-    rgba(126, 232, 250, .07) 68%,
-    rgba(126, 232, 250, 0) 100%);
-  box-shadow:
-    0 0 28px 12px rgba(126, 232, 250, .14),
-    0 0 70px 32px rgba(126, 232, 250, .07);
-  mix-blend-mode: screen;
-  filter: blur(5px);
-}
-
-#cursor-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 .nav {
   position: sticky;
   top: 0;
@@ -1996,16 +1941,6 @@ body.cursor-light-active #cursor-light {
     linear-gradient(135deg, #d3fa6f, var(--acid) 52%, #a8d83a);
 }
 
-@media (hover: none), (pointer: coarse) {
-  #cursor-canvas {
-    display: none;
-  }
-
-  #cursor-light {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2023,11 +1958,4 @@ body.cursor-light-active #cursor-light {
     animation: none;
   }
 
-  #cursor-canvas {
-    display: none;
-  }
-
-  #cursor-light {
-    display: none;
-  }
 }

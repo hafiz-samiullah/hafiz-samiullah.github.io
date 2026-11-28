@@ -8,7 +8,7 @@ Static GitHub Pages portfolio for machine learning, computer vision, and applied
 - `_layouts/default.html` — shared document shell, navigation, skip link, footer, and script loading
 - `assets/css/main.css` — homepage and layout design system
 - `assets/css/report.css` — shared override for legacy computer vision report pages
-- `assets/js/main.js` — navigation toggle, project filters, cursor focus lens, and fading ink trail
+- `assets/js/main.js` — navigation toggle, project filters, and scroll-aware active links
 - `_data/` — editable content for projects, reports, case studies, skills, categories, and publications
 - `computer-vision/` — full computer vision report pages
 - `sample_page.md` — stock forecasting write-up
@@ -35,9 +35,9 @@ Then open `http://localhost:4000`.
 
 Project images belong in `images/`. Prefer local images over GitHub hotlinks so the site does not depend on third-party asset URLs.
 
-## Cursor interaction
+## Cursor
 
-The cursor effect uses one fixed canvas and a section-local radial focus lens. It is disabled for touch pointers, coarse pointers, and users who prefer reduced motion. It never blocks clicks or keyboard navigation.
+Cursor effects are disabled. The site uses the default browser cursor with no spotlight or trail.
 
 ## Verification checklist
 
